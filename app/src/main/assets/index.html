@@ -1,74 +1,335 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MO FIT | قوامي</title><style>
-:root{color-scheme:dark;--bg:#0b1120;--card:#172238;--edge:#2c3c55;--accent:#67e8c3;--text:#f1f5fb;--muted:#afbed0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,Tahoma}header{padding:22px 16px;background:#111c2e}h1{margin:0 0 6px;font-size:25px}main{max-width:780px;margin:auto;padding:16px 16px 85px}nav{display:flex;gap:6px;overflow:auto;position:sticky;top:0;background:#0b1120;padding:10px 12px;z-index:2}button,.btn{border:1px solid var(--edge);background:#243650;color:white;border-radius:12px;padding:11px 13px;cursor:pointer;font:inherit}button.active,.primary{background:var(--accent);color:#09251d;font-weight:700}section{display:none}section.active{display:block}.card{background:var(--card);border:1px solid var(--edge);padding:16px;border-radius:16px;margin:12px 0}.muted{color:var(--muted);font-size:13px}h2{font-size:20px}h3{font-size:17px;margin:4px 0 10px}p{line-height:1.8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.grid .card{margin:0}input,select,textarea{width:100%;background:#0e1829;border:1px solid var(--edge);border-radius:10px;color:white;padding:12px;margin:6px 0 12px;font:inherit}label{display:block;margin-top:9px}.tag{color:var(--accent);font-size:12px}.thumb{width:100%;height:220px;object-fit:contain;border-radius:10px;background:#0c1423}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.progress{height:9px;border-radius:8px;background:#2c3c55;overflow:hidden}.progress>div{height:100%;background:var(--accent)}.notice{border-right:3px solid #f6c66e;padding-right:12px}.empty{padding:20px;color:var(--muted);text-align:center}footer{padding:18px;color:var(--muted);text-align:center;font-size:12px}.modelstage{height:390px;display:flex;justify-content:center;align-items:center;border-radius:14px;background:radial-gradient(circle at center,#20324a,#0b1423);overflow:hidden;margin:12px 0}
-body{background:radial-gradient(ellipse at 15% 0%,#17344b 0%,transparent 45%),#090f1c}header{background:linear-gradient(110deg,#172f45,#101c30);border-bottom:1px solid #2b4a60}h1{letter-spacing:1px;font-weight:850}.card{box-shadow:0 9px 32px #0002;background:linear-gradient(145deg,#1a2a40,#111e31)}button{transition:background .18s,transform .18s}button:active{transform:scale(.98)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.modelstage{height:390px;background:radial-gradient(ellipse at 50% 42%,#263d53,#101b2c 67%,#0b1320);border:1px solid #355069}.modelstage svg{height:100%;width:100%;filter:drop-shadow(0 12px 10px #0005)}@media(max-width:520px){.modelstage{height:350px}main{padding:12px 12px 90px}}@media(prefers-reduced-motion:reduce){button{transition:none}}
-button[data-view][aria-pressed=true]{border-color:var(--accent);color:var(--accent)}</style><meta name="theme-color" content="#0b1120"><link rel="stylesheet" href="motion.css"></head><body>
-<header><h1 dir="ltr" style="text-align:right">MO FIT</h1></header>
-<nav id="tabs"><button class="active" data-tab="model">الحركة</button><button data-tab="moves">المكتبة</button><button data-tab="home">ملخصي</button><button data-tab="plan">خطتي</button><button data-tab="diary">ذكرياتي</button><button data-tab="stats">القياسات</button><button data-tab="coach">مدربي</button><button data-tab="issues">دليل المشاكل</button><button data-tab="backup">النسخ الاحتياطي</button></nav>
-<main>
-<section id="home"><div class="card"><span class="tag">برنامج تدريجي</span><h2>ابدأ بتحسين الحركة، مش بمطاردة وضع مثالي</h2><p>هنشتغل على التحكم في الحوض، حركة الكتف، وتقوية الجسم مع نشاط منتظم يساعد على خفض الدهون تدريجيًا.</p><p class="notice">ميل الحوض أو اختلاف الكتفين لا يُشخّص من الشكل فقط. أوقف التمرين عند الألم الحاد أو التنميل أو الضعف، واستشر مختصًا إذا عندك ألم مستمر أو اختلاف واضح بين الجانبين.</p></div><div class="grid"><div class="card"><h3>الحوض</h3><p>تنفس وتحكم بالحوض + جسر + إطالة لطيفة لمثنيات الورك حسب الراحة.</p></div><div class="card"><h3>الكتف</h3><p>حركة لوح الكتف + سحب مطاطي + تحريك العمود الصدري دون إجبار.</p></div><div class="card"><h3>الأرداف والخصر</h3><p>المشي والمقاومة والتغذية المتوازنة لتغيير تكوين الجسم؛ لا يوجد تخسيس موضعي مضمون.</p></div></div><div class="card"><h3>التزام هذا الأسبوع</h3><div class="progress"><div id="bar" style="width:0%"></div></div><p id="week" class="muted"></p><button class="primary" onclick="show('plan')">افتح خطة اليوم</button></div></section>
-<section id="plan"><h2>خطة البداية · 4 أسابيع</h2><p class="muted">مقترح عام للمبتدئين، وليس وصفة علاجية. 3 أيام مقاومة خفيفة أسبوعيًا وبينها أيام راحة أو مشي. زد الشدة تدريجيًا حسب قدرتك.</p><div class="card"><h3>روتين الحركة اليومي · 8–12 دقيقة</h3><div id="routine"></div></div><div class="card"><h3>خطة الأسبوع</h3><p>السبت / الاثنين / الأربعاء: تمارين مقاومة للجسم كله 20–35 دقيقة (سكوات لكرسي، سحب مطاطي، ضغط حائط، جسر، حمل خفيف).</p><p>الأحد / الثلاثاء / الخميس: مشي مريح 20–30 دقيقة حسب القدرة + روتين الحركة.</p><p>الجمعة: راحة أو مشي خفيف.</p><label>سجل تنفيذ روتين اليوم</label><button class="primary" onclick="markDone()">أنهيت روتين اليوم ✓</button><p id="doneMsg" class="muted"></p></div></section>
-<section id="moves"><h2>مكتبة التمارين التأسيسية · MO FIT</h2><input id="search" placeholder="ابحث عن تمرين أو عضلة..." oninput="renderMoves()"><div id="moveList"></div></section>
-<section id="model" class="active">
-<div class="motion-header"><h2 id="motionTitle">النهوض من الكرسي</h2><p id="motionTarget">الفخذان والأرداف</p></div>
-<div class="motion-stage" id="modelStage">
-<canvas id="motionCanvas" width="288" height="320" aria-label="عرض الحركة" hidden></canvas>
-<p id="motionPhase" class="motion-status" role="status" hidden></p>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مخيم الصقيع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1630;--card:#142348;--card2:#1b2f5e;--ice:#8fdcff;--warm:#ffb454;--ok:#6ee7a8;--bad:#ff7a7a;--tx:#eaf4ff;--mut:#9db4d8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,system-ui,sans-serif;overscroll-behavior:none}
+body{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom));user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;background:linear-gradient(#0a1630,#0a1630ee)}
+.res{background:var(--card);border-radius:14px;padding:5px 6px;text-align:center;font-weight:700;font-size:13px;border:1px solid #2a3f78}
+.res small{display:block;color:var(--mut);font-weight:400;font-size:10px}
+</style>
+<div id="top"></div>
+
+<style>
+#scene{position:relative;margin:0 8px;border-radius:22px;overflow:hidden;border:2px solid #2a3f78;box-shadow:0 8px 28px #0008;touch-action:manipulation}
+#scene svg{display:block;width:100%;height:auto}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hud{position:absolute;top:8px;right:8px;left:8px;display:flex;gap:8px;align-items:center;pointer-events:none}
+.heat{flex:1;height:16px;border-radius:10px;background:#0006;overflow:hidden;border:1px solid #fff3}
+.heat i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#ff5e3a,#ffb454,#ffe27a);transition:width .25s}
+.pill{background:#0007;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700}
+.flame{transform-origin:180px 214px;animation:fl .5s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scale(1,.92)}to{transform:scale(1.08,1.08)}}
+.tw{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.au{animation:au 9s ease-in-out infinite alternate}
+@keyframes au{from{transform:translateX(-20px)}to{transform:translateX(30px)}}
+.bob{animation:bob 1.4s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.smoke{animation:sm 3s ease-out infinite}
+@keyframes sm{from{transform:translateY(0);opacity:.8}to{transform:translateY(-22px);opacity:0}}
+.fl{position:absolute;font-weight:900;font-size:16px;pointer-events:none;animation:up .9s ease-out forwards;text-shadow:0 1px 4px #000}
+@keyframes up{to{transform:translateY(-48px);opacity:0}}
+.spark{position:absolute;font-size:30px;cursor:pointer;animation:pop .4s,bob 1s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px #8fdcff)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+</style>
+<div id="scene">
+  <svg id="svg" viewBox="0 0 360 250"></svg>
+  <canvas id="snow"></canvas>
+  <div id="hud"><div class="pill">🔥 الدفء</div><div class="heat"><i id="heatbar"></i></div><div class="pill" id="pw">⚔️ 0</div></div>
 </div>
-<div class="motion-tools"><button id="modelToggle">إيقاف مؤقت</button><button id="modelSpeed" aria-label="سرعة الحركة">1×</button><button id="modelRestart">إعادة</button></div>
-<div class="motion-views"><button data-view="front" aria-pressed="false">أمامي</button><button data-view="side" aria-pressed="false">جانبي</button><button data-view="three" aria-pressed="true">زاوية ¾</button></div>
-<p id="modelTip"></p>
-<div class="motion-exercises" aria-label="تمارين متحركة">
-<button data-exercise="squat" aria-pressed="true"><img src="motion/squat-poster.webp" alt="">كرسي</button>
-<button data-exercise="wall" aria-pressed="false"><img src="motion/wall-poster.webp" alt="">ضغط الحائط</button>
-<button data-exercise="bridge" aria-pressed="false"><img src="motion/bridge-poster.webp" alt="">جسر الأرداف</button>
-</div>
-</section><section id="diary"><h2>ذكريات التقدم</h2><p class="muted">صورة يومية اختيارية، بنفس الإضاءة والمسافة والوضعية. لا حاجة للتصوير يوميًا؛ المقارنة الأسبوعية قد تكون أوضح. الصور محفوظة على الجهاز فقط.</p><div class="card"><label>التاريخ</label><input id="photoDate" type="date"><label>صورة التقدم</label><input id="photo" type="file" accept="image/*"><label>ملاحظة</label><textarea id="note" rows="2" placeholder="طاقة اليوم، الحركة، إحساسك... "></textarea><button class="primary" onclick="savePhoto()">حفظ الذكرى</button><p id="photoMsg" class="muted"></p></div><div id="gallery" class="grid"></div></section>
-<section id="stats"><h2>قياسات الجسم</h2><p class="muted">قِس كل 1–2 أسبوع بنفس الطريقة. التغير الطبيعي بطيء، والصور والوزن وحدهما لا يحددان صحة القوام.</p><div class="card"><label>التاريخ</label><input id="measureDate" type="date"><div class="grid"><div><label>الوزن (كجم)</label><input id="weight" type="number" step="0.1" min="0"></div><div><label>محيط الخصر (سم)</label><input id="waist" type="number" step="0.1" min="0"></div><div><label>محيط الأرداف (سم)</label><input id="hips" type="number" step="0.1" min="0"></div></div><button class="primary" onclick="saveMeasure()">حفظ القياس</button></div><div id="measureList"></div></section>
-<section id="coach"><h2>مدربي · جلسة تناسب يومك</h2><div class="card"><label>الملف الشخصي</label><select id="profile"><option value="beginner">مبتدئ</option><option value="gentle">حركة خفيفة / عودة للنشاط</option><option value="active">مستوى متوسط</option></select><label>الهدف</label><select id="goal"><option value="posture">تحكم الحوض والكتف</option><option value="mobility">مرونة الجسم كله</option><option value="strength">تقوية وخسارة دهون تدريجية</option></select><label>الوقت المتاح</label><select id="minutes"><option value="5">5 دقائق</option><option value="15" selected>15 دقيقة</option><option value="30">30 دقيقة</option></select><label>المكان</label><select id="location"><option value="home">المنزل بدون معدات</option><option value="gym">الجيم</option></select><button class="primary" onclick="makeSession()">جهّز جلسة اليوم</button></div><div id="session"></div><p class="muted">البرنامج تعليمي عام. التمارين لا تشخّص ولا تعالج بمفردها أسباب الألم أو تغير شكل القوام. ابدأ بشدة مريحة وتوقف عند الألم أو الدوخة.</p></section>
-<section id="issues"><h2>دليل الأهداف والمشاكل الشائعة</h2><p class="muted">اختار هدفك لتعرف ما الذي يمكن تحسينه بالتمرين ومتى تحتاج تقييمًا متخصصًا.</p><div id="issueCards"></div></section>
-<section id="backup"><h2>الخصوصية والنسخ الاحتياطي</h2><div class="card"><h3>حفظ على Google Drive</h3><p>التطبيق لا يتصل بحساب Google تلقائيًا. صدّر ملف النسخة الاحتياطية، ثم ارفعه يدويًا إلى Drive. ملف النسخة يحتوي على صورك وقياساتك، فاحتفظ به في مكان خاص.</p><button class="primary" onclick="exportData()">تصدير نسخة JSON</button><label>استعادة نسخة سابقة</label><input type="file" id="restore" accept="application/json,.json" onchange="importData(event)"><p class="muted">الاستعادة تستبدل بيانات التطبيق الحالية بعد التأكيد. التخزين المحلي قد يُمسح عند حذف التطبيق أو بياناته.</p></div><div class="card"><button onclick="clearAll()">حذف جميع بياناتي من هذا الجهاز</button></div></section>
-</main><footer>MO FIT — أداة مساعدة للتدريب والمتابعة، وليست تشخيصًا أو علاجًا طبيًا.</footer>
+
+<style>
+#panel{padding:10px 8px}
+.card{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid #2f4a8c;border-radius:18px;padding:12px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}
+.ic{width:52px;height:52px;border-radius:16px;background:#0a1630aa;display:grid;place-items:center;font-size:28px;flex:none;border:1px solid #3a5aa8}
+.grow{flex:1;min-width:0}
+.ti{font-weight:900;font-size:15px}
+.sub{color:var(--mut);font-size:12px}
+.lv{background:var(--ice);color:#06223a;border-radius:8px;padding:0 7px;font-size:11px;font-weight:900;margin-inline-start:6px}
+button{font-family:inherit;border:0;border-radius:14px;padding:9px 14px;font-weight:900;font-size:14px;color:#2a1700;background:linear-gradient(#ffd27a,#ffa73d);box-shadow:0 3px 0 #b86a10;cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #b86a10}
+button:disabled{filter:grayscale(.9) brightness(.7);cursor:not-allowed}
+button.ice{background:linear-gradient(#b8ecff,#5fc4f5);color:#05304a;box-shadow:0 3px 0 #2a86b3}
+button.big{width:100%;padding:13px;font-size:17px}
+.cost{font-size:12px;margin-top:4px}.cost b{margin-inline-end:8px}.lack{color:var(--bad)}
+.bar{height:8px;background:#0a1630;border-radius:6px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
+.tip{background:#1b2f5e88;border:1px dashed #4a6ac0;border-radius:14px;padding:8px 12px;font-size:12px;color:var(--mut);margin-bottom:10px}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.node{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:var(--card2);border:3px solid #3a5aa8;position:relative;cursor:pointer;color:var(--tx);box-shadow:none;padding:0}
+.node.cur{border-color:var(--warm);animation:bob .8s infinite alternate}.node.done{border-color:var(--ok)}.node.lock{opacity:.4;cursor:not-allowed}.node.sel{outline:3px solid var(--ice)}
+.node small{position:absolute;bottom:-9px;font-size:10px;white-space:nowrap}
+#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:#0a1630f2;border-top:1px solid #2a3f78;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:30}
+#nav button{background:none;box-shadow:none;color:var(--mut);padding:6px 0;font-size:11px;border-radius:12px}
+#nav button span{display:block;font-size:22px}#nav button.on{color:var(--ice);background:#1b2f5e}
+#modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:50;padding:20px}
+#modal.on{display:grid}
+#mbox{background:linear-gradient(160deg,#18305f,#0f1f44);border:2px solid var(--ice);border-radius:24px;padding:22px;max-width:360px;width:100%;text-align:center}
+.shake{animation:shk .15s infinite}@keyframes shk{0%{transform:translateX(-4px)}100%{transform:translateX(4px)}}
+.star{font-size:34px}.rar{font-size:70px;animation:pop .5s}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#000c;border:1px solid var(--ice);padding:8px 16px;border-radius:14px;font-size:13px;z-index:60;display:none;max-width:90%;text-align:center}
+</style>
+<div id="panel"></div>
+<div id="nav"></div>
+<div id="modal"><div id="mbox"></div></div>
+<div id="toast"></div>
+
 <script>
-const KEY='mofit-v2';let state={done:[],photos:[],measures:[]};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')state={done:Array.isArray(s.done)?s.done:[],photos:Array.isArray(s.photos)?s.photos:[],measures:Array.isArray(s.measures)?s.measures:[]}}catch(e){};
-const exercises=[
-['إمالة الحوض أثناء الاستلقاء','الحوض','8–10 مرات','استلقِ واثنِ الركبتين، ثم حرّك الحوض بلطف لتقريب أسفل الظهر من الأرض ثم عد للوضع المريح. لا تحبس النفس.'],
-['جسر الأرداف','الحوض / الأرداف','2 × 8–12','استلقِ مع ثني الركبتين، ادفع بالكعبين وارفع الحوض حتى يصطف الجذع مع الفخذين دون تقوس زائد بأسفل الظهر.','bridge'],
-['إطالة مثنيات الورك نصف ركوع','الحوض','20–30 ثانية لكل جهة','في وضع نصف ركوع، شد البطن برفق وحرك الحوض قليلًا للأمام حتى تشعر بإطالة مريحة أمام الورك؛ دون ألم.'],
-['سحب مطاطي للظهر','الكتف / الظهر','2 × 10–12','اسحب الشريط باتجاه الجذع مع إبقاء الرقبة مرتاحة والمرفقين قرب الجسم؛ لا ترفع الكتفين نحو الأذنين.'],
-['انزلاق الذراع على الحائط','الكتف','8–10 مرات','قف أمام حائط وحرك الذراعين للأعلى في المدى المريح مع تجنب الألم والتعويض بتقوس أسفل الظهر.'],
-['دوران العمود الصدري على الجانب','الكتف / الظهر','6–8 لكل جهة','استلقِ على الجانب والركبتان مثنيتان، افتح الذراع العليا للخلف برفق مع متابعة اليد بالعينين دون إجبار الكتف.'],
-['سكوات إلى كرسي','الجسم كله / الرجل','2 × 8–12','اجلس وانهض من كرسي ثابت ببطء، مع إبقاء القدمين ثابتتين والركبتين في اتجاه أصابع القدمين.','squat'],
-['ضغط على الحائط','الصدر / الكتف','2 × 8–12','ضع الكفين على الحائط، اثنِ المرفقين ببطء ثم ادفع للخلف مع إبقاء الجسم مستقيمًا.','wall'],
-['المشي المنتظم','لياقة / خفض دهون','20–30 دقيقة','امشِ بسرعة تسمح بالكلام، وابدأ بمدة أقل إذا احتجت ثم زد تدريجيًا.']];
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){alert('مساحة التخزين ممتلئة. صدّر نسخة احتياطية ثم احذف بعض الصور القديمة.');return false}}
-function show(id){document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo(0,0)}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
-document.getElementById('moveList').addEventListener('click', event => {
- const button = event.target.closest('[data-open-motion]');
- if (!button) return;
- show('model');
- document.getElementById('model').dispatchEvent(new CustomEvent('open-motion', {detail:button.dataset.openMotion}));
-});
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function today(){return new Date().toLocaleDateString('en-CA')};document.getElementById('photoDate').value=today();document.getElementById('measureDate').value=today();
-function renderMoves(){const q=document.getElementById('search').value.trim();document.getElementById('moveList').innerHTML=exercises.filter(x=>x.slice(0,4).join(' ').includes(q)).map(x=>`<div class="card"><span class="tag">${esc(x[1])}</span><h3>${esc(x[0])}</h3><b>${esc(x[2])}</b><p>${esc(x[3])}</p>${x[4]?`<button data-open-motion="${x[4]}">شاهد الحركة</button>`:`<span class="muted">شرح نصي</span>`}</div>`).join('')||'<p class="empty">لا توجد نتائج</p>'}function renderRoutine(){document.getElementById('routine').innerHTML=exercises.slice(0,6).map(x=>`<p>✓ <b>${esc(x[0])}</b> — ${esc(x[2])}</p>`).join('')}
-function markDone(){const d=today();if(!state.done.includes(d))state.done.push(d);save();renderProgress();document.getElementById('doneMsg').textContent='تم تسجيل تمرين '+d}function renderProgress(){const n=state.done.filter(x=>(Date.now()-new Date(x+'T12:00:00').getTime())<7*86400000&&(Date.now()-new Date(x+'T12:00:00').getTime())>=-86400000).length;document.getElementById('bar').style.width=Math.min(100,n/7*100)+'%';document.getElementById('week').textContent=n+' أيام مسجلة خلال آخر 7 أيام'}
-function savePhoto(){const f=document.getElementById('photo').files[0],date=document.getElementById('photoDate').value,note=document.getElementById('note').value;if(!f||!date){alert('اختر صورة وتاريخًا');return}if(!f.type.startsWith('image/')){alert('الملف يجب أن يكون صورة');return}const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const scale=Math.min(1,900/img.width,900/img.height),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const item={id:Date.now(),date,note,image:c.toDataURL('image/jpeg',0.72)};state.photos.unshift(item);if(!save())state.photos.shift();else{document.getElementById('photoMsg').textContent='تم حفظ الصورة على الجهاز';document.getElementById('photo').value='';document.getElementById('note').value=''}renderGallery();URL.revokeObjectURL(url)};img.onerror=()=>{URL.revokeObjectURL(url);alert('تعذر فتح الصورة')};img.src=url}
-function renderGallery(){document.getElementById('gallery').innerHTML=state.photos.map(p=>`<div class="card"><img class="thumb" src="${p.image}" alt="صورة تقدم"><b>${esc(p.date)}</b><p>${esc(p.note)}</p><button onclick="removePhoto(${Number(p.id)})">حذف الصورة</button></div>`).join('')||'<div class="empty">لم تحفظ صورًا بعد</div>'}function removePhoto(id){if(confirm('حذف هذه الصورة؟')){state.photos=state.photos.filter(p=>p.id!==id);save();renderGallery()}}
-function saveMeasure(){const date=document.getElementById('measureDate').value;const fields=['weight','waist','hips'];const values=Object.fromEntries(fields.map(k=>[k,document.getElementById(k).value]));if(!date||fields.every(k=>!values[k])){alert('أدخل التاريخ وقياسًا واحدًا على الأقل');return}if(fields.some(k=>values[k]&&(!Number.isFinite(Number(values[k]))||Number(values[k])<=0))){alert('راجع القياسات');return}state.measures.unshift({date,...values,id:Date.now()});save();renderMeasures()}
-function renderMeasures(){document.getElementById('measureList').innerHTML=state.measures.map(m=>`<div class="card"><b>${esc(m.date)}</b><p>الوزن: ${esc(m.weight||'—')} كجم · الخصر: ${esc(m.waist||'—')} سم · الأرداف: ${esc(m.hips||'—')} سم</p><button onclick="removeMeasure(${Number(m.id)})">حذف</button></div>`).join('')||'<p class="empty">لا توجد قياسات</p>'}function removeMeasure(id){state.measures=state.measures.filter(m=>m.id!==id);save();renderMeasures()}
-function exportData(){const content=JSON.stringify({version:2,exportedAt:new Date().toISOString(),...state});if(window.AndroidBackup&&window.AndroidBackup.exportJson){window.AndroidBackup.exportJson(content);return}const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type:'application/json'}));a.href=u;a.download='MO FIT-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
-function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.done)||!Array.isArray(d.photos)||!Array.isArray(d.measures))throw Error();if(!confirm('استبدال جميع البيانات الحالية بالنسخة المستوردة؟'))return;state={done:d.done.filter(x=>typeof x==='string'),photos:d.photos.filter(x=>typeof x.date==='string'&&typeof x.image==='string'&&x.image.startsWith('data:image/')),measures:d.measures.filter(x=>typeof x.date==='string')};if(save()){renderAll();alert('تمت الاستعادة')}}catch(err){alert('ملف النسخة غير صالح أو لا توجد مساحة كافية')}};r.readAsText(f)}function clearAll(){if(confirm('هل تريد حذف كل الصور والقياسات والسجل من هذا الجهاز نهائيًا؟')){state={done:[],photos:[],measures:[]};localStorage.removeItem(KEY);renderAll()}}function renderAll(){renderMoves();renderRoutine();renderProgress();renderGallery();renderMeasures()}renderAll();
-</script><script>
-const guide=[
-['ميل الحوض للأمام','تحسين قوة الجذع والأرداف وحركة الورك، من غير محاولة فرض وضع ثابت للحوض.','ألم أسفل الظهر المستمر أو ضعف/تنميل يستدعي تقييمًا.'],
-['الكتفان للأمام','تقوية أعلى الظهر وتحسين حركة لوح الكتف والعمود الصدري؛ المظهر وحده ليس تشخيصًا.','ألم كتف شديد أو فقدان حركة أو تنميل يستدعي فحصًا.'],
-['قلة المرونة','حركات لطيفة متدرجة للورك والكتف والكاحل مع تنفس هادئ.','لا تضغط على المفصل ولا تتمدد داخل الألم.'],
-['خسارة الوزن','حركة يومية ومقاومة تدريجية مع تغذية مناسبة؛ لا يوجد تنحيف موضعي للأرداف أو البطن.','راجع الطبيب عند وجود أمراض أو أدوية تؤثر في الجهد أو الوزن.'],
-['بداية الحركة من الصفر','جلسات قصيرة، مشي، نهوض من كرسي، دفع للحائط وزيادة تدريجية.','ابدأ بحجم يناسب قدرتك ولا تقارن تقدمك بغيرك.'],
-['الحمل أو التخطيط له','اختيار نشاط لطيف مناسب للحالة الصحية، مع تكييف التمارين عند الحمل.','استشارة طبية عند الحمل أو احتمال الحمل، خاصة قبل برامج خسارة الوزن المكثفة.'],
-['الركبة أو الظهر يؤلمانني','يمكن تعديل مدى الحركة وشدة التمرين؛ التشخيص يعتمد على التاريخ والفحص.','ألم حاد أو متفاقم أو إصابة حديثة يحتاج تقييمًا قبل الاستمرار.']];
-document.getElementById('issueCards').innerHTML=guide.map((x,i)=>`<details class="card"><summary><b>${x[0]}</b></summary><p>${x[1]}</p><p class="notice">${x[2]}</p><button onclick="document.getElementById('goal').value='${i===2?'mobility':i===3?'strength':'posture'}';show('coach')">جهّز جلسة مناسبة</button></details>`).join('');
-const movement={warm:['مشي في المكان','تحريك الكتفين بهدوء'],posture:['إمالة الحوض بلطف في الاستلقاء','جسر الأرداف','سحب لوحي الكتف دون شد الرقبة','فتح الصدر بحركة مريحة'],mobility:['حركة القط والجمل','دوران صدري لطيف','حركة الورك في وضع الاندفاع المدعوم','تحريك الكاحل'],strength:['قيام وجلوس من كرسي','دفع على الحائط','جسر الأرداف','مشي في المكان'],gym:['سكوات مدعوم أو جهاز رجل خفيف','سحب كابل خفيف','ضغط صدر خفيف','مشي على السير']};
-function makeSession(){let t=+document.getElementById('minutes').value,goal=document.getElementById('goal').value,loc=document.getElementById('location').value,profile=document.getElementById('profile').value;let seq=[...movement.warm,...(loc==='gym'&&goal==='strength'?movement.gym:movement[goal]),'تنفس وتهدئة'];if(profile==='gentle')seq=seq.filter(x=>!x.includes('اندفاع'));let warm=t===5?1:t===15?3:5, cool=t===5?1:t===15?2:4, rest=t-warm-cool, main=seq.slice(2,-1), per=(rest/main.length).toFixed(1);let html=`<div class="card"><h3>جلستك اليوم · ${t} دقائق</h3><p>إحماء ${warm} دقيقة: ${movement.warm.join(' + ')}</p><ol>${main.map(x=>`<li>${x} — نحو ${per} دقيقة بحركة مريحة، مع راحة عند الحاجة</li>`).join('')}</ol><p>تهدئة ${cool} دقيقة: تنفس هادئ وحركة لطيفة.</p><p class="muted">المدة تقريبية. في أيام التعب خفف التكرارات، وفي حالة ألم غير معتاد أوقف التمرين.</p><button onclick="logCoach()" class="primary">أنهيت جلسة اليوم</button></div>`;document.getElementById('session').innerHTML=html;localStorage.setItem('mofit-session',JSON.stringify({t,goal,loc,profile,day:new Date().toISOString().slice(0,10)}))}
-function logCoach(){let k='mofit-coach-log',v=JSON.parse(localStorage.getItem(k)||'[]'),day=new Date().toISOString().slice(0,10);if(!v.includes(day))v.push(day);localStorage.setItem(k,JSON.stringify(v));alert('تم تسجيل الجلسة لهذا اليوم. عدد أيام الالتزام: '+v.length)}
-</script><script defer src="motion-viewer.js"></script></body></html>
+(function(){
+const KEY='frost_camp_v1';
+const $=s=>document.querySelector(s);
+const RES={wood:'🪵',food:'🍖',coal:'🪨',gems:'💎'};
+const RN={wood:'خشب',food:'طعام',coal:'فحم',gems:'جواهر'};
+const fmt=n=>n>=1e4?(n/1e3).toFixed(1)+'K':Math.floor(n).toLocaleString('en');
+function fresh(){return{wood:70,food:40,coal:0,gems:30,heat:70,furnace:1,
+ b:{hut:1,saw:1,kit:0,mine:0},
+ heroes:{fox:{own:true,lv:1,until:0,rw:null},bear:{own:false,lv:1,until:0,rw:null},bunny:{own:false,lv:1,until:0,rw:null},peng:{own:false,lv:1,until:0,rw:null}},
+ stage:1,stars:{},gift:0,t:Date.now()}}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){S=null}
+if(!S||!S.b)S=fresh();
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const BD={
+ hut:{n:'الأكواخ',ic:'🏠',d:'سكان أكثر = إنتاج أعلى',base:{wood:30,food:20},max:15},
+ saw:{n:'منشرة الأخشاب',ic:'🪚',d:'تنتج الخشب',base:{wood:25},max:15},
+ kit:{n:'المطبخ الدافئ',ic:'🍲',d:'ينتج الطعام',base:{wood:40,food:10},max:15},
+ mine:{n:'منجم الفحم',ic:'⛏️',d:'ينتج الفحم · يفتح مع الموقد 2',base:{wood:80,food:30},max:15,req:2}
+};
+const HD={
+ fox:{n:'فوكسي',ic:'🦊',r:'الكشّاف',p:10,cost:0},
+ bear:{n:'دبدوب',ic:'🐻',r:'الحطّاب',p:14,cost:60},
+ bunny:{n:'بنبون',ic:'🐰',r:'الطبّاخة',p:8,cost:90},
+ peng:{n:'بطبوط',ic:'🐧',r:'المحارب',p:12,cost:120}
+};
+const DUR=[20,60,180];
+const SN=['نسيم الصباح','ثلج الوادي','عاصفة الذئب','الجبل الأبيض','صقيع الليل','وادي الصمت','رياح الشمال','كهف الجليد','عاصفة الأفق','قمة البرد','ملك الصقيع','فجر الدفء'];
+const enemy=i=>Math.round(18*Math.pow(1.38,i-1));
+
+const bcost=(k,l)=>{const o={};for(const r in BD[k].base)o[r]=Math.ceil(BD[k].base[r]*Math.pow(1.6,l));return o};
+const fcost=()=>{const l=S.furnace,o={wood:Math.ceil(100*Math.pow(1.9,l-1)),food:Math.ceil(40*Math.pow(1.7,l-1))};if(l>=2)o.coal=Math.ceil(25*Math.pow(1.8,l-2));return o};
+const hcost=lv=>{const o={food:Math.ceil(30*Math.pow(1.6,lv-1))};if(lv>=3)o.coal=6*lv;return o};
+const can=c=>Object.keys(c).every(r=>S[r]>=c[r]);
+const pay=c=>{for(const r in c)S[r]-=c[r]};
+const costH=c=>'<div class="cost">'+Object.keys(c).map(r=>`<b class="${S[r]>=c[r]?'':'lack'}">${RES[r]} ${fmt(c[r])}</b>`).join('')+'</div>';
+const pop=()=>S.b.hut*4;
+const hpow=k=>HD[k].p+S.heroes[k].lv*4;
+function power(){let p=S.furnace*12+pop();for(const k in S.heroes)if(S.heroes[k].own)p+=hpow(k);return p+(S.b.saw+S.b.kit+S.b.mine)*2}
+function mult(){let m=1+(S.furnace-1)*.15+pop()*.01;if(S.heat>=40)m+=.5;if(S.heat<=0)m*=.5;return m}
+function rates(){const m=mult();return{wood:(S.b.saw*1.2+.3)*m,food:(S.b.kit*1+.2)*m,coal:S.b.mine*.7*m}}
+
+/* offline */
+(function(){const dt=Math.min((Date.now()-S.t)/1000,7200);if(dt>60){const r=rates();const g={wood:r.wood*dt*.6,food:r.food*dt*.6,coal:r.coal*dt*.6};for(const k in g)S[k]+=g[k];setTimeout(()=>toast(`غبت ${Math.round(dt/60)} دقيقة وجمعوا لك 🪵${fmt(g.wood)} 🍖${fmt(g.food)}`),600)}})();
+
+/* toast / modal */
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2600)}
+function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.dataset.close!==undefined)$('#modal').classList.remove('on')});
+
+/* scene */
+function pine(x,y,s){return`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="0" width="4" height="8" fill="#4a3322"/><polygon points="-14,2 0,-20 14,2" fill="#1f5a52"/><polygon points="-11,-8 0,-30 11,-8" fill="#2a7a68"/><polygon points="-5,-22 0,-30 5,-22" fill="#f4faff"/></g>`}
+function hut(x,y){return`<g transform="translate(${x} ${y})"><rect x="0" y="0" width="34" height="22" rx="3" fill="#a0643a"/><polygon points="-5,1 17,-18 39,1" fill="#e8f3ff" stroke="#9bb7d3"/><rect x="21" y="6" width="8" height="8" fill="#ffd36b"/><rect x="6" y="8" width="8" height="14" fill="#5a3418"/></g>`}
+function drawScene(){
+ let st='';for(let i=0;i<26;i++)st+=`<circle class="tw" style="animation-delay:${(i%7)*.4}s" cx="${(i*47)%360}" cy="${(i*29)%90+4}" r="${i%3?.8:1.3}" fill="#fff"/>`;
+ const nh=Math.min(3,Math.ceil(S.b.hut/3));const hp=[[22,200],[66,192],[110,204]];
+ let huts='';for(let i=0;i<nh;i++)huts+=hut(hp[i][0],hp[i][1]);
+ const saw=S.b.saw?`<g transform="translate(232 190)"><rect width="46" height="26" rx="3" fill="#8a5a34"/><polygon points="-5,2 23,-16 51,2" fill="#e8f3ff" stroke="#9bb7d3"/><circle cx="12" cy="20" r="6" fill="#c98a52" stroke="#6e4524"/><circle cx="26" cy="20" r="6" fill="#c98a52" stroke="#6e4524"/><circle cx="34" cy="12" r="5" fill="#d9a066" stroke="#6e4524"/></g>`:'';
+ const kit=S.b.kit?`<g transform="translate(294 196)"><rect width="40" height="22" rx="3" fill="#b9774a"/><polygon points="-5,1 20,-16 45,1" fill="#e8f3ff" stroke="#9bb7d3"/><rect x="30" y="-18" width="6" height="12" fill="#6c4a3a"/><circle class="smoke" cx="33" cy="-22" r="4" fill="#fff" opacity=".7"/><circle class="smoke" style="animation-delay:1.2s" cx="35" cy="-22" r="3" fill="#fff"/><rect x="14" y="7" width="9" height="8" fill="#ffd36b"/></g>`:'';
+ const mine=S.b.mine?`<g transform="translate(300 162)"><path d="M0 24 Q20 -8 40 24Z" fill="#2a2f3c"/><rect x="6" y="10" width="3" height="14" fill="#8a5a34"/><rect x="31" y="10" width="3" height="14" fill="#8a5a34"/><rect x="4" y="9" width="32" height="3" fill="#8a5a34"/></g>`:'';
+ const glow=`<circle id="glow" cx="180" cy="208" r="58" fill="url(#gl)"/>`;
+ const fur=`<g id="furn" style="cursor:pointer"><ellipse cx="180" cy="226" rx="34" ry="8" fill="#6c778c"/><path d="M152 226 L158 196 Q180 184 202 196 L208 226Z" fill="#3b3f4d" stroke="#555d70" stroke-width="2"/><path d="M165 224 Q164 204 180 200 Q196 204 195 224Z" fill="#1a1a22"/><g class="flame"><path d="M180 222 Q166 210 176 196 Q178 204 184 200 Q194 210 180 222Z" fill="#ff8a2a"/><path d="M180 222 Q173 214 180 206 Q186 214 180 222Z" fill="#ffe27a"/></g><text x="180" y="186" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">الموقد ${S.furnace}</text></g>`;
+ let hs='';const sl=[[148,238],[212,240],[118,236],[252,236]];let i=0;
+ for(const k in S.heroes){const h=S.heroes[k];if(h.own&&!h.until){hs+=`<text class="bob" style="animation-delay:${i*.3}s" x="${sl[i][0]}" y="${sl[i][1]}" font-size="22" text-anchor="middle">${HD[k].ic}</text>`;i++}}
+ $('#svg').innerHTML=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#091a3a"/><stop offset=".6" stop-color="#2b4b82"/><stop offset="1" stop-color="#7a9cc8"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#ff9b3d" stop-opacity=".9"/><stop offset="1" stop-color="#ff9b3d" stop-opacity="0"/></radialGradient><filter id="bl"><feGaussianBlur stdDeviation="9"/></filter></defs>
+ <rect width="360" height="250" fill="url(#sk)"/>${st}
+ <g filter="url(#bl)"><ellipse class="au" cx="120" cy="40" rx="90" ry="14" fill="#5cf2c2" opacity=".35"/><ellipse class="au" style="animation-delay:-4s" cx="250" cy="55" rx="80" ry="12" fill="#b07cff" opacity=".3"/></g>
+ <polygon points="0,150 50,95 95,140 150,80 210,145 270,90 330,140 360,115 360,175 0,175" fill="#3a5a8c"/>
+ <polygon points="150,80 135,100 150,95 160,102" fill="#e8f3ff"/><polygon points="50,95 38,110 50,106 60,112" fill="#e8f3ff"/><polygon points="270,90 258,106 270,100 280,108" fill="#e8f3ff"/>
+ <polygon points="0,178 60,132 120,168 190,126 260,168 320,134 360,160 360,195 0,195" fill="#5c7fb3"/>
+ <path d="M0 185 Q90 170 180 182 T360 178 V250 H0Z" fill="#eaf4ff"/><path d="M0 218 Q120 204 360 214 V250 H0Z" fill="#d2e4f6"/>
+ ${pine(14,180,.8)}${pine(345,184,.9)}${pine(100,176,.6)}${pine(330,206,1.1)}${pine(8,232,1.2)}
+ ${mine}${huts}${saw}${kit}${glow}${fur}${hs}`;
+ $('#furn').addEventListener('pointerdown',tapFurnace);
+}
+function tapFurnace(e){const w=1+Math.floor(S.furnace/2);S.wood+=w;S.heat=Math.min(100,S.heat+.8);floatT(e,`+${w} 🪵`,'#ffd27a')}
+function floatT(e,t,c){const sc=$('#scene'),r=sc.getBoundingClientRect();const d=document.createElement('div');d.className='fl';d.textContent=t;d.style.color=c;d.style.left=(e.clientX-r.left-18)+'px';d.style.top=(e.clientY-r.top-20)+'px';sc.appendChild(d);setTimeout(()=>d.remove(),900)}
+
+/* sparkles */
+function spawnSpark(){const sc=$('#scene');if(sc.querySelectorAll('.spark').length>1||document.hidden)return;const s=document.createElement('div');s.className='spark';s.textContent='❄️';s.style.left=(10+Math.random()*75)+'%';s.style.top=(18+Math.random()*40)+'%';s.addEventListener('pointerdown',e=>{e.stopPropagation();const g=1+Math.floor(Math.random()*3);S.gems+=g;floatT(e,`+${g} 💎`,'#8fdcff');s.remove()});sc.appendChild(s);setTimeout(()=>s.remove(),6000)}
+setInterval(()=>{if(Math.random()<.5)spawnSpark()},5000);
+
+/* snow */
+const cv=$('#snow'),cx=cv.getContext('2d');let fl=[];
+function rs(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;fl=Array.from({length:55},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*2.2,v:.4+Math.random()*.9,s:Math.random()*6}))}
+addEventListener('resize',rs);
+function snow(){if(!document.hidden){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='#fff';for(const f of fl){f.y+=f.v;f.s+=.02;f.x+=Math.sin(f.s)*.4;if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width}cx.globalAlpha=.55+f.r/6;cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}}requestAnimationFrame(snow)}
+
+/* UI */
+const ui={tab:'camp',sel:1};let lastHtml='';
+const TABS=[['camp','🏕️','المخيم'],['hero','🦊','الأبطال'],['stage','🗺️','المراحل'],['chest','🎁','الهدايا']];
+function renderNav(){$('#nav').innerHTML=TABS.map(t=>`<button data-act="tab:${t[0]}" class="${ui.tab===t[0]?'on':''}"><span>${t[1]}</span>${t[2]}</button>`).join('')}
+function renderTop(){const r=rates();const g=(k,rt)=>`<div class="res">${RES[k]} <span id="v-${k}">${fmt(S[k])}</span><small>${rt?'+'+rt.toFixed(1)+'/ث':'&nbsp;'}</small></div>`;
+ $('#top').innerHTML=g('wood',r.wood)+g('food',r.food)+g('coal',r.coal)+g('gems',0)}
+function bCard(k){const d=BD[k],l=S.b[k],lock=d.req&&S.furnace<d.req;
+ if(lock)return`<div class="card row" style="opacity:.55"><div class="ic">🔒</div><div class="grow"><div class="ti">${d.n}</div><div class="sub">${d.d}</div></div></div>`;
+ const c=bcost(k,l),mx=l>=d.max;
+ return`<div class="card"><div class="row"><div class="ic">${d.ic}</div><div class="grow"><div class="ti">${d.n}<span class="lv">${l?'م'+l:'جديد'}</span></div><div class="sub">${d.d}</div>${mx?'':costH(c)}</div><button data-act="up:${k}" ${mx||!can(c)?'disabled':''}>${mx?'أقصى':l?'ترقية':'ابنِ'}</button></div></div>`}
+function camp(){const fc=fcost(),fm=S.furnace>=10;
+ return`<div class="tip">👆 اضغط على الموقد لجمع الحطب، وأبقِ الدفء فوق 40% للحصول على +50% إنتاج. وابحث عن ❄️ المتلألئة لتجمع جواهر!</div>
+ <div class="card row"><div class="ic">🪵🔥</div><div class="grow"><div class="ti">أضف حطب للموقد</div><div class="sub">−5 خشب · +14 دفء</div></div><button data-act="feed" ${S.wood<5||S.heat>=100?'disabled':''}>أضف</button></div>
+ <div class="card"><div class="row"><div class="ic">🔥</div><div class="grow"><div class="ti">الموقد الكبير<span class="lv">م${S.furnace}</span></div><div class="sub">يرفع الإنتاج والقوة ويفتح مبانٍ جديدة</div>${fm?'':costH(fc)}</div><button data-act="up:furnace" ${fm||!can(fc)?'disabled':''}>${fm?'أقصى':'ترقية'}</button></div></div>`
+ +['saw','hut','kit','mine'].map(bCard).join('')}
+function heroes(){return Object.keys(HD).map(k=>{const d=HD[k],h=S.heroes[k];
+ if(!h.own)return`<div class="card row"><div class="ic" style="filter:grayscale(1)">${d.ic}</div><div class="grow"><div class="ti">${d.n} · ${d.r}</div><div class="sub">انضم إلى فريقك</div></div><button class="ice" data-act="rec:${k}" ${S.gems<d.cost?'disabled':''}>💎 ${d.cost}</button></div>`;
+ const uc=hcost(h.lv),mx=h.lv>=20;let mis='';
+ if(h.until&&Date.now()<h.until)mis=`<div class="sub">في مهمة… <span class="tm" data-u="${h.until}"></span></div><div class="bar"><i style="width:0" class="pb" data-u="${h.until}"></i></div>`;
+ else if(h.until)mis=`<button class="big" data-act="claim:${k}">🎉 استلم الغنائم</button>`;
+ else mis=`<div class="row" style="margin-top:8px">${DUR.map((s,i)=>`<button class="ice grow" data-act="send:${k}:${i}">${['٢٠ث','دقيقة','٣ د'][i]}</button>`).join('')}</div>`;
+ return`<div class="card"><div class="row"><div class="ic">${d.ic}</div><div class="grow"><div class="ti">${d.n}<span class="lv">م${h.lv}</span></div><div class="sub">${d.r} · ⚔️ ${hpow(k)}</div>${mx?'':costH(uc)}</div><button data-act="hup:${k}" ${mx||!can(uc)?'disabled':''}>تدريب</button></div>${mis}</div>`}).join('')}
+function stars(n){return'⭐'.repeat(n)+'☆'.repeat(3-n)}
+function stagePanel(){const me=power();let nodes='';
+ for(let i=1;i<=12;i++){const lock=i>S.stage,st=S.stars[i]||0;nodes+=`<button class="node ${lock?'lock':st?'done':'cur'} ${ui.sel===i?'sel':''}" data-act="sel:${i}">${lock?'🔒':(i%4===3||i===12)&&i>2?'👑':i}<small>${st?'⭐'.repeat(st):''}</small></button>`}
+ const i=ui.sel,need=enemy(i),ok=me>=need;
+ return`<div class="card"><div class="row"><div class="ic">⚔️</div><div class="grow"><div class="ti">قوتك: ${me}</div><div class="sub">ارفع الموقد والأبطال والمباني لتقوى</div></div></div></div><div class="map">${nodes}</div>
+ <div class="card" style="text-align:center"><div class="ti" style="font-size:18px">المرحلة ${i}: ${SN[i-1]}</div><div class="sub" style="margin:6px 0">قوة العاصفة: <b style="color:${ok?'var(--ok)':'var(--bad)'}">${need}</b> · نجوم: ${stars(S.stars[i]||0)}</div>
+ <div class="sub">الجائزة: 💎${8+3*i} 🪨${8*i} 🪵${40*i} 🍖${25*i}</div><button class="big" style="margin-top:10px" data-act="fight" ${i>S.stage?'disabled':''}>⚔️ ابدأ الزحف</button></div>`}
+function chestPanel(){const ready=Date.now()-S.gift>=864e5;
+ return`<div class="card" style="text-align:center"><div class="rar">🎁</div><div class="ti">الهدية اليومية</div><div class="sub" style="margin:6px 0">💎20 + 🪵100 كل ٢٤ ساعة</div>${ready?'<button class="big" data-act="gift">استلم الهدية</button>':`<div class="sub">تتجدد بعد <span class="tm" data-u="${S.gift+864e5}"></span></div>`}</div>
+ <div class="card" style="text-align:center"><div class="rar">🧰</div><div class="ti">صندوق الدلع</div><div class="sub" style="margin:6px 0">فرصة لجوائز نادرة وأسطورية ✨</div><button class="big ice" data-act="chest" ${S.gems<20?'disabled':''}>افتح بـ 💎 20</button></div>`}
+function render(force){
+ const h=ui.tab==='camp'?camp():ui.tab==='hero'?heroes():ui.tab==='stage'?stagePanel():chestPanel();
+ if(h!==lastHtml||force){lastHtml=h;$('#panel').innerHTML=h}
+ renderNav();
+}
+let tabSwitch=false;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act.split(':');act(a)});
+function act(a){const k=a[1];
+ switch(a[0]){
+ case'tab':ui.tab=k;break;
+ case'feed':if(S.wood>=5){S.wood-=5;S.heat=Math.min(100,S.heat+14)}break;
+ case'up':{const c=k==='furnace'?fcost():bcost(k,S.b[k]);if(can(c)){pay(c);if(k==='furnace'){S.furnace++;toast('🔥 ترقّى الموقد!')}else S.b[k]++;drawScene();renderTop()}break}
+ case'rec':{const c=HD[k].cost;if(S.gems>=c){S.gems-=c;S.heroes[k].own=true;toast(`${HD[k].ic} انضم ${HD[k].n} إلى فريقك!`);drawScene()}break}
+ case'hup':{const c=hcost(S.heroes[k].lv);if(can(c)){pay(c);S.heroes[k].lv++;toast(`${HD[k].ic} ارتفع مستوى ${HD[k].n}`)}break}
+ case'send':{const i=+a[2],lv=S.heroes[k].lv,m=[1,3.2,10][i],base=18+lv*6;S.heroes[k].until=Date.now()+DUR[i]*1000;S.heroes[k].dur=DUR[i]*1000;S.heroes[k].rw={wood:Math.round(base*m*(k==='bear'?1.4:1)),food:Math.round(base*.7*m*(k==='bunny'?1.4:1)),coal:S.b.mine?Math.round(base*.3*m):0,gems:i===2?3+lv:i===1?1:0};drawScene();break}
+ case'claim':{const h=S.heroes[k],r=h.rw;for(const x in r)S[x]+=r[x];modal(`<div class="rar">${HD[k].ic}</div><div class="ti">عاد ${HD[k].n} بالغنائم!</div><p>🪵${r.wood} · 🍖${r.food}${r.coal?` · 🪨${r.coal}`:''}${r.gems?` · 💎${r.gems}`:''}</p><button class="big" data-close>رائع</button>`);h.until=0;h.rw=null;drawScene();break}
+ case'sel':if(+k<=S.stage)ui.sel=+k;break;
+ case'fight':fight();break;
+ case'gift':if(Date.now()-S.gift>=864e5){S.gift=Date.now();S.gems+=20;S.wood+=100;toast('🎁 +💎20 +🪵100')}break;
+ case'chest':chest();break}
+ renderTop();render(true);save()}
+
+function fight(){startRush(ui.sel)}
+function startRush(i){
+ const me=power(),n0=Math.max(8,Math.round(me/2)),E0=Math.round(enemy(i)*2.2);
+ let ov=document.getElementById('rush');
+ if(!ov){ov=document.createElement('div');ov.id='rush';ov.style.cssText='position:fixed;inset:0;z-index:70;background:#06102a;display:flex;align-items:center;justify-content:center;touch-action:none';ov.innerHTML='<canvas id="rc" width="360" height="640" style="width:min(100vw,calc(100vh*9/16));aspect-ratio:9/16;touch-action:none"></canvas><button id="rx" style="position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;padding:6px 12px">✖</button>';document.body.appendChild(ov)}
+ ov.style.display='flex';
+ const c=$('#rc'),g=c.getContext('2d'),W=360,H=640,L=30,R=330,AY=520;
+ let s=i*9301+49297;const rnd=()=>((s=(s*9301+49297)%233280)/233280);
+ const pick=a=>a[Math.floor(rnd()*a.length)];
+ const rows=5+Math.floor(i/3),G=[];
+ for(let k=0;k<rows;k++){
+  const d=320+k*250,good=pick([{t:'x',v:2},{t:'x',v:3},{t:'+',v:Math.round(n0*.5)+10}]);
+  let A,B;
+  if(k%3===2){A={t:'+',v:Math.round(n0*.8)+15,cn:1};B={t:'-',v:Math.round(n0*.3)+5}}
+  else{A=good;B=rnd()<.4?pick([{t:'x',v:2},{t:'+',v:Math.round(n0*.4)+8}]):pick([{t:'-',v:Math.round(n0*.25)+4},{t:'/',v:2}])}
+  G.push(rnd()<.5?{d,l:A,r:B}:{d,l:B,r:A});
+ }
+ const ED=320+rows*250+120;
+ const oc=document.createElement('canvas');oc.width=300;oc.height=140;const og=oc.getContext('2d');og.fillStyle='#a31d24';og.fillRect(0,0,300,140);
+ for(let k=0;k<900;k++){og.fillStyle=k%3?'#e23a41':'#ff6b6f';og.beginPath();og.arc(Math.random()*300,Math.random()*140,2.4,0,7);og.fill()}
+ let n=n0,dist=0,ax=180,tx=180,ph=0,bt=0,fx=[],last=performance.now(),run=true,shown=n0,eshown=E0,nB=0,EB=0;
+ const mv=e=>{const r=c.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*W};
+ c.onpointerdown=c.onpointermove=mv;
+ $('#rx').onclick=()=>{run=false;ov.style.display='none'};
+ const txt=(t,x,y,sz,col)=>{g.font='900 '+sz+'px Cairo,sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#0a1630';g.strokeText(t,x,y);g.fillStyle=col||'#fff';g.fillText(t,x,y)};
+ function frame(now){
+  if(!run)return;
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  ax+=(tx-ax)*Math.min(1,dt*10);
+  const kk0=Math.min(Math.round(shown),260),rad=Math.min(44,3*Math.sqrt(kk0)+6);
+  ax=Math.max(L+rad,Math.min(R-rad,ax));
+  if(ph===0){
+   shown=n;dist+=120*dt;
+   for(const gt of G)if(!gt.done&&dist>=gt.d){gt.done=1;const o=ax<180?gt.l:gt.r,b=n;
+    if(o.t==='x')n*=o.v;else if(o.t==='+')n+=o.v;else if(o.t==='-')n=Math.max(1,n-o.v);else n=Math.ceil(n/2);
+    n=Math.min(99999,Math.round(n));fx.push({x:ax,y:AY-60,t:0,s:(n>=b?'+':'-')+Math.abs(n-b),c:n>=b?'#7dffb0':'#ff7a7a'})}
+   if(dist>=ED-40){ph=1;bt=0;nB=n;EB=E0}
+  }else if(ph===1){
+   bt+=dt;const p=Math.min(1,bt/2.2);
+   if(nB>=EB){eshown=EB*(1-p);shown=nB-EB*p}else{shown=nB*(1-p);eshown=EB-nB*p}
+   if(p>=1){ph=2;setTimeout(()=>{run=false;ov.style.display='none';resolveFight(i,nB/EB,nB,EB)},500)}
+  }
+  g.clearRect(0,0,W,H);g.fillStyle='#0b1a3a';g.fillRect(0,0,W,H);
+  g.fillStyle='#dcebf8';g.fillRect(L,0,R-L,H);
+  g.fillStyle='#c4d9ee';for(let y=(dist%60)-60;y<H;y+=60)g.fillRect(L,y,R-L,2);
+  g.fillStyle='#b5cde6';g.fillRect(179,0,2,H);
+  g.fillStyle='#4a5a78';g.fillRect(L-12,0,12,H);g.fillRect(R,0,12,H);
+  for(const gt of G){const sy=AY-(gt.d-dist);if(sy<-60||sy>H+60)continue;
+   const lane=(o,x0)=>{const col=o.cn?'#ffcf4a':(o.t==='x'||o.t==='+')?'#2f9bff':'#ff4d5a';
+    g.globalAlpha=gt.done?.35:.92;g.fillStyle=col;g.fillRect(x0,sy-28,142,56);g.fillStyle='#ffffff44';g.fillRect(x0,sy-28,142,10);g.globalAlpha=1;
+    if(o.cn)for(let q=0;q<3;q++){g.beginPath();g.arc(x0+50+q*21,sy-34,8,0,7);g.fillStyle='#2f7bff';g.fill();g.strokeStyle='#7a5200';g.lineWidth=2;g.stroke()}
+    txt(o.t==='/'?'÷2':o.t==='-'?'−'+o.v:o.t==='x'?'×'+o.v:'+'+o.v,x0+71,sy+11,30)};
+   lane(gt.l,L+4);lane(gt.r,184)}
+  const ye=AY-(ED-dist);
+  if(ye>-10&&eshown>0.5){g.drawImage(oc,L,ye-140);txt(String(Math.round(eshown)),180,ye-60,34,'#fff')}
+  if(ph===1){for(let q=0;q<12;q++){g.fillStyle=Math.random()<.5?'#ff5a5a':'#5aa0ff';g.fillRect(L+Math.random()*(R-L),ye-20+Math.random()*60,3,3)}}
+  const kk=Math.min(Math.round(shown),260);
+  for(let j=0;j<kk;j++){const rr=3*Math.sqrt(j),a=j*2.39996;g.fillStyle=j%5?'#2a74ff':'#6fb0ff';g.beginPath();g.arc(ax+rr*Math.cos(a),AY+rr*Math.sin(a)*.8,2.6,0,7);g.fill()}
+  if(shown>=1)txt(String(Math.round(shown)),ax,AY-rad-12,26,'#9fd0ff');
+  fx=fx.filter(f=>(f.t+=dt)<1);for(const f of fx){g.globalAlpha=1-f.t;txt(f.s,f.x,f.y-f.t*60,28,f.c);g.globalAlpha=1}
+  g.fillStyle='#0008';g.fillRect(40,12,280,10);g.fillStyle='#6ee7a8';g.fillRect(40,12,280*Math.min(1,dist/(ED-40)),10);
+  if(dist<90)txt('اسحب لتحريك الجيش 👆',180,AY+100,20,'#ffd27a');
+  requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+function resolveFight(i,ratio,me,need){setTimeout(()=>{
+  if(ratio>=1){const st=ratio>=2?3:ratio>=1.5?2:1,first=!S.stars[i];S.stars[i]=Math.max(S.stars[i]||0,st);
+   let rw='';if(first){S.gems+=8+3*i;S.coal+=8*i;S.wood+=40*i;S.food+=25*i;rw=`<p>💎${8+3*i} · 🪨${8*i} · 🪵${40*i} · 🍖${25*i}</p>`;if(i===S.stage)S.stage=Math.min(13,S.stage+1);if(S.stage<=12)ui.sel=S.stage}
+   modal(`<div class="star">${stars(st)}</div><div class="rar">🏆</div><div class="ti">انتصرت!</div>${i===12?'<p>أنهيت الحملة وعاد الدفء للوادي 🌅</p>':rw||'<p>أعدت المرحلة بنجاح</p>'}<button class="big" data-close>متابعة</button>`)}
+  else modal(`<div class="rar">🥶</div><div class="ti">العاصفة أقوى!</div><p>قوتك ${me} مقابل ${need}.<br>رقِّ الموقد وتدرّب مع الأبطال ثم عُد.</p><button class="big" data-close>حسناً</button>`);
+  renderTop();render(true);save()},50)}
+
+function chest(){if(S.gems<20)return;S.gems-=20;const r=Math.random(),f=S.furnace;let t,ic,rw,c;
+ if(r<.6){t='عادي';ic='📦';rw={wood:60*f,food:40*f};c='#cfe3f7'}
+ else if(r<.9){t='نادر';ic='🎁';rw={coal:25*f,gems:10+f,wood:80*f};c='#6fd0ff'}
+ else if(r<.99){t='ملحمي';ic='💜';rw={gems:30,coal:60*f,food:150*f,wood:200*f};c='#c58aff'}
+ else{t='أسطوري';ic='👑';rw={gems:120,coal:200*f,food:400*f,wood:500*f};c='#ffd24a'}
+ for(const x in rw)S[x]+=rw[x];
+ modal(`<div class="rar">${ic}</div><div class="ti" style="color:${c};font-size:22px">صندوق ${t}!</div><p>${Object.keys(rw).map(x=>RES[x]+fmt(rw[x])).join(' · ')}</p><button class="big" data-close>رائع</button>`)}
+
+/* loop */
+let lt=Date.now();
+setInterval(()=>{const n=Date.now(),dt=Math.min((n-lt)/1000,5);lt=n;const r=rates();
+ S.wood+=r.wood*dt;S.food+=r.food*dt;S.coal+=r.coal*dt;
+ S.heat=Math.max(0,S.heat-.5/(1+.2*(S.furnace-1))*dt);
+ for(const k of['wood','food','coal','gems']){const e=$('#v-'+k);if(e)e.textContent=fmt(S[k])}
+ $('#heatbar').style.width=S.heat+'%';$('#pw').textContent='⚔️ '+power();
+ const g=$('#glow');if(g)g.style.opacity=.25+S.heat/100*.75;
+ document.querySelectorAll('.tm').forEach(e=>{const s=Math.max(0,Math.ceil((+e.dataset.u-n)/1000));e.textContent=s>3600?Math.floor(s/3600)+'س '+Math.floor(s%3600/60)+'د':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')});
+ document.querySelectorAll('.pb').forEach(e=>{const u=+e.dataset.u,k=Object.keys(S.heroes).find(x=>S.heroes[x].until===u);const d=k?S.heroes[k].dur||DUR[0]*1000:1;e.style.width=Math.min(100,100-(u-n)/d*100)+'%'});
+ if(ui.tab==='hero'){for(const k in S.heroes){const h=S.heroes[k];if(h.until&&n>=h.until&&h.until!==-1&&!h.done){h.done=1;render(true);drawScene()}}}
+ renderTop2();render()},250);
+let rt=0;function renderTop2(){if(Date.now()-rt>1000){rt=Date.now();const r=rates();const s=document.querySelectorAll('#top small');const v=[r.wood,r.food,r.coal];v.forEach((x,i)=>{if(s[i])s[i].textContent='+'+x.toFixed(1)+'/ث'})}}
+setInterval(save,5000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+
+drawScene();renderTop();render(true);rs();snow();
+})();
+</script>
+</body>
+</html>
